@@ -2,6 +2,9 @@
 
 **Regulatory Conflict Intelligence** — an evidence-first prototype that detects conflicts between cross-border data rules, proves each one with verbatim statutory text, proposes technical controls, and re-evaluates those controls when a regulation changes.
 
+**Live demo:** <https://lexforgeapi-50048538312.development.catalystappsail.in>  
+**Public repository:** <https://github.com/mathiarasan-e/lexforge>
+
 Built for a 2-hour hackathon sprint. No database, no vector store, no agent framework: a Flask API, a curated JSON corpus, deterministic conflict logic, and an optional Groq narrative layer (Gemini is supported as a fallback).
 
 ---
@@ -37,6 +40,17 @@ Try the other seeded scenarios in the UI:
 The optional Groq layer adds an executive summary, extra reasoning, and implementation detail. It cannot add a statute.
 
 ---
+
+## Security posture
+
+- **Strict response headers** — Content Security Policy (no inline scripts), `X-Frame-Options: DENY`, `Referrer-Policy: no-referrer`, `Permissions-Policy`, COOP/CORP, HSTS on HTTPS, `nosniff`.
+- **Same-origin CORS only** — the API does not answer cross-site origins with a wildcard.
+- **Rate limiting** — 45 requests/minute per client IP on analysis and simulation endpoints (`RATE_LIMIT_PER_MINUTE` overrides).
+- **Input limits** — 16 KB request cap, 4,000-character feature limit, JSON-only parsing, model names validated before use.
+- **Path-traversal guard** — static file resolution is confined to `static/`.
+- **No secrets in the browser bundle or repository** — Groq runs server-side from Catalyst environment variables. The optional browser key is held only in `sessionStorage` and sent over HTTPS.
+- **No stored user data** — the service has no database and does not log feature text or API keys.
+- **Citation allow-list** — unknown provision IDs from the model are rejected; quotes always come from the corpus.
 
 ## Architecture
 
