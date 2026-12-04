@@ -1,0 +1,19 @@
+# Files excluded from Catalyst AppSail uploads.
+.git/
+.github/
+.vscode/
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+tests/
+pytest.ini
+pyproject.toml
+requirements-dev.txt
+.env
+.env.*
+*.log
+Dockerfile
+.dockerignore
+deploy.ps1
+README.md
