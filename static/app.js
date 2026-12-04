@@ -26,7 +26,9 @@ const SHORT_NAME = { IN: "India", EU: "European Union", SG: "Singapore", US: "Un
 const shortName = (code) =>
   SHORT_NAME[code] || (state.jurisdictions.find((j) => j.code === code) || {}).name || code;
 const CHECK_SVG =
-  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg>';
+  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg>';
+const REDUCE_MOTION = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+const scrollBehavior = () => (REDUCE_MOTION ? "auto" : "smooth");
 
 function toast(message) {
   const el = $("#toast");
@@ -143,7 +145,7 @@ function bindInputs() {
     analyze();
   });
   $("#heroAnalyze").addEventListener("click", () => {
-    $("#console").scrollIntoView({ behavior: "smooth" });
+    $("#console").scrollIntoView({ behavior: scrollBehavior() });
     setTimeout(() => $("#featureInput").focus({ preventScroll: true }), 500);
   });
   $$(".example").forEach((btn) => {
@@ -164,7 +166,12 @@ function updateCharCount() {
 function renderJurisdictionChips() {
   const box = $("#jurisdictionChips");
   box.innerHTML = state.jurisdictions
-    .map((j) => `<button type="button" class="chip active" data-code="${j.code}">${esc(j.name)}</button>`)
+    .map(
+      (j) =>
+        `<button type="button" class="chip active" data-code="${j.code}" aria-pressed="true">${esc(
+          j.name
+        )}</button>`
+    )
     .join("");
   state.selected = new Set(state.jurisdictions.map((j) => j.code));
   $$(".chip", box).forEach((chip) => {
@@ -178,6 +185,7 @@ function renderJurisdictionChips() {
         state.selected.add(code);
         chip.classList.add("active");
       }
+      chip.setAttribute("aria-pressed", state.selected.has(code) ? "true" : "false");
     });
   });
 }
@@ -243,7 +251,7 @@ async function analyze() {
     $("#traceEngine").textContent = provider || "Rules";
     $("#footerEngine").textContent = `Engine: ${engine}`;
     $("#results").hidden = false;
-    $("#results").scrollIntoView({ behavior: "smooth", block: "start" });
+    $("#results").scrollIntoView({ behavior: scrollBehavior(), block: "start" });
     if (sessionStorage.getItem(KEY_STORAGE) && result.meta.engine === "deterministic") {
       toast("The AI layer was unavailable — deterministic analysis shown.");
     }
@@ -296,6 +304,10 @@ function renderResult(r) {
 function animateNumber(el) {
   const target = Number(el.dataset.count || 0);
   const suffix = el.querySelector("small") ? `<small>/100</small>` : "";
+  if (REDUCE_MOTION) {
+    el.innerHTML = `${target}${suffix}`;
+    return;
+  }
   const start = performance.now();
   const dur = 900;
   const step = (now) => {
@@ -443,7 +455,7 @@ async function simulate() {
     renderDiff(data);
     $("#amendmentStatus").textContent = "Applied";
     $("#amendmentStatus").classList.add("live");
-    $("#diffPanel").scrollIntoView({ behavior: "smooth", block: "center" });
+    $("#diffPanel").scrollIntoView({ behavior: scrollBehavior(), block: "center" });
   } catch (err) {
     toast(err.message || "Simulation failed.");
     $("#amendmentStatus").textContent = "Error";
@@ -525,15 +537,19 @@ function renderEvidenceFilters() {
   box.innerHTML = items
     .map(
       (j) =>
-        `<button class="chip ${j.code === "ALL" ? "active" : ""}" data-filter="${esc(j.code)}">${esc(
-          j.name
-        )}</button>`
+        `<button class="chip ${j.code === "ALL" ? "active" : ""}" data-filter="${esc(
+          j.code
+        )}" aria-pressed="${j.code === state.evidenceFilter}">${esc(j.name)}</button>`
     )
     .join("");
   $$(".chip", box).forEach((chip) => {
     chip.addEventListener("click", () => {
       state.evidenceFilter = chip.dataset.filter;
-      $$(".chip", box).forEach((c) => c.classList.toggle("active", c === chip));
+      $$(".chip", box).forEach((c) => {
+        const active = c === chip;
+        c.classList.toggle("active", active);
+        c.setAttribute("aria-pressed", active ? "true" : "false");
+      });
       renderEvidence();
     });
   });
@@ -592,16 +608,27 @@ function openEvidence(id) {
   openDrawer();
 }
 
+let lastDrawerFocus = null;
+
 function openDrawer() {
+  lastDrawerFocus = document.activeElement;
   $("#evidenceDrawer").classList.add("open");
   $("#evidenceDrawer").setAttribute("aria-hidden", "false");
   document.body.style.overflow = "hidden";
+  const closeButton = $(".drawer-close");
+  if (closeButton) closeButton.focus();
 }
 
 function closeDrawer() {
-  $("#evidenceDrawer").classList.remove("open");
-  $("#evidenceDrawer").setAttribute("aria-hidden", "true");
+  const drawer = $("#evidenceDrawer");
+  if (!drawer.classList.contains("open")) return;
+  drawer.classList.remove("open");
+  drawer.setAttribute("aria-hidden", "true");
   document.body.style.overflow = "";
+  if (lastDrawerFocus && typeof lastDrawerFocus.focus === "function") {
+    lastDrawerFocus.focus();
+  }
+  lastDrawerFocus = null;
 }
 
 function refreshKeyState() {
@@ -666,7 +693,28 @@ function openKeyDrawer() {
 function bindDrawer() {
   $$("[data-close-drawer]").forEach((el) => el.addEventListener("click", closeDrawer));
   document.addEventListener("keydown", (e) => {
-    if (e.key === "Escape") closeDrawer();
+    if (e.key === "Escape") {
+      closeDrawer();
+      return;
+    }
+    const drawer = $("#evidenceDrawer");
+    if (e.key !== "Tab" || !drawer.classList.contains("open")) return;
+
+    const focusable = $$(
+      'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])',
+      drawer
+    ).filter((el) => el.offsetParent !== null);
+    if (!focusable.length) return;
+
+    const first = focusable[0];
+    const last = focusable[focusable.length - 1];
+    if (e.shiftKey && document.activeElement === first) {
+      e.preventDefault();
+      last.focus();
+    } else if (!e.shiftKey && document.activeElement === last) {
+      e.preventDefault();
+      first.focus();
+    }
   });
 }
 

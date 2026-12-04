@@ -232,7 +232,19 @@ The first scenario is the strongest demo: it visibly turns a green recommendatio
 
 ```
 lexforge/
-├── app.py                  Flask API + deterministic engine + amendment logic
+├── app.py                  thin WSGI entrypoint (python app.py)
+├── lexforge/               application package
+│   ├── __init__.py         app factory
+│   ├── config.py           environment, limits, defaults
+│   ├── corpus.py           JSON corpus, lookup tables, evidence projection
+│   ├── signals.py          deterministic signal extraction
+│   ├── engine.py           findings, remedies, matrix, risk score
+│   ├── ai.py               optional Groq / Gemini narrative layer
+│   ├── amendments.py       amendment simulator
+│   ├── security.py         rate limit, headers, gzip, JSON errors
+│   └── routes.py           API + static routes
+├── tests/                  pytest suite (engine, API, security, AI rails)
+├── .github/workflows/ci.yml
 ├── data/
 │   ├── provisions.json     15 verified statutory extracts
 │   └── amendments.json     3 illustrative regulatory changes
@@ -243,6 +255,9 @@ lexforge/
 │   └── favicon.svg
 ├── vendor/                 vendored Flask dependencies (deploy only)
 ├── requirements.txt
+├── requirements-dev.txt
+├── pyproject.toml          project metadata + ruff config
+├── pytest.ini
 ├── Dockerfile              Cloud Run image
 ├── .dockerignore
 ├── deploy.ps1              one-command Cloud Run deploy
@@ -250,6 +265,55 @@ lexforge/
 ├── app-config.json
 └── README.md
 ```
+
+## Testing
+
+The deterministic engine and the HTTP contract are covered by an offline pytest suite. No API key or network access is required.
+
+```powershell
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install -r requirements-dev.txt
+pytest
+ruff check .
+```
+
+Coverage report:
+
+```powershell
+pytest --cov=lexforge --cov-report=term-missing
+```
+
+GitHub Actions runs the same lint and test commands on every push and pull request (`.github/workflows/ci.yml`). Tests assert, among other things:
+
+- the demo scenario always produces the same 6 findings and the same risk score;
+- every rendered citation resolves to a verbatim corpus entry;
+- unknown model citations are counted and never rendered;
+- the amendment simulator does not mutate the base result;
+- security headers, same-origin CORS, the 16 KB body cap, JSON 404/405/413 responses and path-traversal protection;
+- rate limiting, gzip compression and static cache headers;
+- AI model names cannot inject URL paths or query parameters.
+
+## Evaluation criteria
+
+| Criterion | Where it is addressed |
+| --- | --- |
+| **Code quality** | Package split by responsibility (corpus, signals, engine, AI, amendments, security, routes); type hints and docstrings on public functions; no dead side-channel state; `ruff` clean; single WSGI entrypoint. |
+| **Security** | CSP, HSTS, `nosniff`, frame denial, COOP/CORP, same-origin CORS only, 45 req/min per client, 16 KB body cap, 4,000-character feature cap, path-traversal guard, JSON error envelopes, citation allow-list, Gemini key sent in a header (not a URL), no secrets in the repo or browser bundle. |
+| **Efficiency** | Corpus parsed once at import; immutable lookup tables; deterministic rules need no model call; gzip for large responses; one-hour static caching; thread-safe rate limiter with periodic bucket sweeping; deep copy only for simulations. |
+| **Testing** | Offline pytest suite covering engine, API contract, security and AI guard rails; coverage command documented; CI workflow on every push/PR. |
+| **Accessibility** | Skip link, landmark structure, labelled controls, `aria-pressed` toggles, live regions for status and results, focus-visible rings, drawer focus trap and focus restore, table caption/headers, reduced-motion support, contrast-adjusted muted text. |
+| **Problem statement alignment** | Every finding is tied to verbatim statutory text and an official source; deterministic verdicts are reproducible; the amendment simulator re-evaluates controls and flags the ones that become insufficient. |
+
+## Accessibility notes
+
+- The page starts with a **Skip to content** link and uses `header`/`nav`/`main`/`footer` landmarks.
+- All interactive controls are native buttons, links, inputs or selects, reachable by keyboard.
+- Jurisdiction and evidence filters expose `aria-pressed`; health, engine and summary text use live regions.
+- The evidence drawer traps focus, closes on `Escape`, and returns focus to the element that opened it.
+- `prefers-reduced-motion` disables smooth scrolling, reveal transitions and count-up animation.
+- Decorative art (grain, aurora, orbit) is `aria-hidden`.
+
 
 ## Limitations (honest ones)
 

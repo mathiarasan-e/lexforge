@@ -12,6 +12,7 @@ RUN pip install --no-cache-dir -r requirements.txt \
     && useradd --create-home --uid 1000 appuser
 
 COPY app.py ./
+COPY lexforge ./lexforge
 COPY data ./data
 COPY static ./static
 

@@ -59,7 +59,7 @@
       ],
       "changes": [
         { "type": "escalated", "finding_key": "SG-COMPARABILITY", "severity": "high", "note": "A documented comparability assessment and annual certification are now mandatory." },
-        { "type": "revalidate", "solution_id": "S-CONTRACT", "status": "needs_evidence", "note": "The existing processor contract must be supplemented with the new certification artefact." }
+        { "type": "revalidate", "solution_id": "S-SCC", "status": "needs_evidence", "note": "The existing processor contract must be supplemented with the new certification artefact." }
       ]
     }
   ]

@@ -12,30 +12,31 @@
   <link rel="stylesheet" href="/styles.css" />
 </head>
 <body>
+  <a class="skip-link" href="#main">Skip to content</a>
   <div class="grain" aria-hidden="true"></div>
   <div class="aurora" aria-hidden="true"></div>
 
   <header class="nav">
-    <a class="brand" href="#top">
-      <span class="monogram">LF</span>
+    <a class="brand" href="#main">
+      <span class="monogram" aria-hidden="true">LF</span>
       <span class="brand-text">
         <span class="brand-name">LEXFORGE</span>
         <span class="brand-sub">Regulatory Conflict Intelligence</span>
       </span>
     </a>
-    <nav class="nav-links">
+    <nav class="nav-links" aria-label="Primary">
       <a href="#console">Console</a>
       <a href="#results">Analysis</a>
       <a href="#watch">Change Watch</a>
       <a href="#evidence">Evidence</a>
     </nav>
-    <div class="nav-status">
-      <span class="dot" id="healthDot"></span>
+    <div class="nav-status" role="status" aria-live="polite">
+      <span class="dot" id="healthDot" aria-hidden="true"></span>
       <span id="healthLabel">Connecting…</span>
     </div>
   </header>
 
-  <main id="top">
+  <main id="main" tabindex="-1">
     <!-- HERO -->
     <section class="hero">
       <div class="hero-inner">
@@ -89,18 +90,20 @@
         <form class="panel input-panel" id="analyzeForm">
           <div class="panel-top">
             <span class="panel-label">Product feature</span>
-            <span class="panel-count"><span id="charCount">0</span>/4000</span>
+            <span class="panel-count" aria-live="polite"><span id="charCount">0</span>/4000</span>
           </div>
-          <textarea id="featureInput" maxlength="4000" spellcheck="false" aria-label="Product feature">Store Indian users' personal data in a US-based cloud server and allow our global audit team to access it.</textarea>
-          <div class="examples">
+          <label class="sr-only" for="featureInput">Product feature description</label>
+          <textarea id="featureInput" maxlength="4000" spellcheck="false" aria-describedby="featureHint">Store Indian users' personal data in a US-based cloud server and allow our global audit team to access it.</textarea>
+          <span class="sr-only" id="featureHint">Describe where data originates, where it is stored, and who accesses it. Maximum 4000 characters.</span>
+          <div class="examples" role="group" aria-label="Example scenarios">
             <span class="examples-label">Try a scenario</span>
             <button type="button" class="example" data-example="Store Indian users' personal data in a US-based cloud server and allow our global audit team to access it.">India → US cloud</button>
             <button type="button" class="example" data-example="Process payment transaction data for Indian customers in our Singapore data centre and share fraud analytics with a US vendor.">Payments → Singapore</button>
             <button type="button" class="example" data-example="Host EU customer records on AWS in Virginia and let our US security team run quarterly audits.">EU → US audit</button>
           </div>
           <div class="jurisdiction-row">
-            <span class="examples-label">Jurisdictions</span>
-            <div class="chips" id="jurisdictionChips"></div>
+            <span class="examples-label" id="jurisdictionLabel">Jurisdictions</span>
+            <div class="chips" id="jurisdictionChips" role="group" aria-labelledby="jurisdictionLabel"></div>
           </div>
           <div class="submit-row">
             <button class="btn btn-gold btn-wide" type="submit" id="analyzeBtn">
@@ -114,7 +117,7 @@
         <aside class="panel trace-panel">
           <div class="panel-top">
             <span class="panel-label">Analysis pipeline</span>
-            <span class="engine-badge" id="engineBadge">Ready</span>
+            <span class="engine-badge" id="engineBadge" role="status" aria-live="polite">Ready</span>
           </div>
           <ol class="pipeline" id="pipeline">
             <li data-step="0"><span class="step-dot"></span><div><strong>Parse feature</strong><small>Extract origin, storage, access, data class</small></div></li>
@@ -133,11 +136,11 @@
     </section>
 
     <!-- RESULTS -->
-    <section class="section results" id="results" hidden>
+    <section class="section results" id="results" aria-labelledby="reportTitle" hidden>
       <div class="section-head compact">
         <div class="eyebrow"><span class="rule"></span> Conflict report</div>
         <h2 id="reportTitle">Analysis complete</h2>
-        <p id="summaryText" class="summary-text"></p>
+        <p id="summaryText" class="summary-text" aria-live="polite"></p>
       </div>
 
       <div class="summary-grid" id="summaryCards"></div>
@@ -151,6 +154,7 @@
         </div>
         <div class="table-wrap">
           <table class="matrix">
+            <caption class="sr-only">Conflict matrix by jurisdiction and dimension</caption>
             <thead><tr id="matrixHead"></tr></thead>
             <tbody id="matrixBody"></tbody>
           </table>
@@ -207,7 +211,7 @@
         <p>Fifteen statutory extracts across four jurisdictions. Quotes are retrieved from the corpus and rendered with their official source. The model never writes a citation.</p>
       </div>
       <div class="evidence-toolbar">
-        <div class="chips" id="evidenceFilters"></div>
+        <div class="chips" id="evidenceFilters" role="group" aria-label="Filter evidence by jurisdiction"></div>
         <span class="toolbar-note" id="evidenceCount"></span>
       </div>
       <div class="evidence-grid" id="evidenceGrid"></div>
@@ -239,7 +243,7 @@
 
   <aside class="drawer" id="evidenceDrawer" aria-hidden="true">
     <div class="drawer-backdrop" data-close-drawer></div>
-    <div class="drawer-body" role="dialog" aria-modal="true" aria-label="Provision evidence">
+    <div class="drawer-body" role="dialog" aria-modal="true" aria-label="Provision evidence" tabindex="-1">
       <button class="drawer-close" data-close-drawer aria-label="Close">×</button>
       <div id="drawerContent"></div>
     </div>
