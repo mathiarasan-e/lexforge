@@ -149,6 +149,34 @@ app.run(host="0.0.0.0", port=port)
 
 ---
 
+## Deploy to Google Cloud Run
+
+The repository ships a `Dockerfile`, `.dockerignore` and `deploy.ps1` for Cloud Run. You need a Google Cloud project with billing enabled and the [Google Cloud CLI](https://cloud.google.com/sdk/docs/install) installed.
+
+```powershell
+gcloud auth login
+gcloud config set project YOUR_PROJECT_ID
+.\deploy.ps1 -Region us-central1
+```
+
+The script enables the Run and Cloud Build APIs, builds the image from source, deploys the service publicly (`--allow-unauthenticated`), and prints the URL. Cloud Run URLs have the form:
+
+```
+https://lexforge-<PROJECT_NUMBER>.<REGION>.run.app
+```
+
+Check it with `GET /api/health`, which should return `{"status":"ok", ...}`.
+
+To enable the Groq layer, pass the key at deploy time instead of baking it into the image:
+
+```powershell
+.\deploy.ps1 -GroqApiKey $env:GROQ_API_KEY
+```
+
+Or set `GROQ_API_KEY` in the Cloud Run console (or Secret Manager) and redeploy. The container is stateless, reads the `PORT` variable Cloud Run injects, and scales to zero. The rate limiter is in-memory, so limits apply per instance.
+
+---
+
 ## The corpus
 
 | ID | Instrument | Provision | What it governs |
@@ -200,6 +228,9 @@ lexforge/
 │   └── favicon.svg
 ├── vendor/                 vendored Flask dependencies (deploy only)
 ├── requirements.txt
+├── Dockerfile              Cloud Run image
+├── .dockerignore
+├── deploy.ps1              one-command Cloud Run deploy
 ├── catalyst.json
 ├── app-config.json
 └── README.md
