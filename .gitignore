@@ -1,0 +1,19 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Vendored deploy dependencies (install with: python -m pip install -t vendor -r requirements.txt)
+vendor/
+
+# Catalyst local state
+.catalystrc
+.catalyst/
+
+# Secrets & local files
+.env
+.env.*
+*.log
+.DS_Store
+Thumbs.db

@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LexForge — Regulatory Conflict Intelligence</title>
+  <meta name="description" content="LexForge detects conflicts between cross-border regulations, proves them with verbatim statutory evidence, and proposes technical controls that survive regulatory change." />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="grain" aria-hidden="true"></div>
+  <div class="aurora" aria-hidden="true"></div>
+
+  <header class="nav">
+    <a class="brand" href="#top">
+      <span class="monogram">LF</span>
+      <span class="brand-text">
+        <span class="brand-name">LEXFORGE</span>
+        <span class="brand-sub">Regulatory Conflict Intelligence</span>
+      </span>
+    </a>
+    <nav class="nav-links">
+      <a href="#console">Console</a>
+      <a href="#results">Analysis</a>
+      <a href="#watch">Change Watch</a>
+      <a href="#evidence">Evidence</a>
+    </nav>
+    <div class="nav-status">
+      <span class="dot" id="healthDot"></span>
+      <span id="healthLabel">Connecting…</span>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- HERO -->
+    <section class="hero">
+      <div class="hero-inner">
+        <div class="eyebrow"><span class="rule"></span> Evidence-first legal engineering</div>
+        <h1 class="hero-title">
+          Ship across borders.<br />
+          <em>Without breaking them.</em>
+        </h1>
+        <p class="hero-copy">
+          LexForge reads a product feature, retrieves the exact statutory provisions it
+          touches, and proves where two jurisdictions pull in opposite directions. Every
+          claim resolves to a verbatim clause — never a model's memory.
+        </p>
+        <div class="hero-actions">
+          <button class="btn btn-gold" id="heroAnalyze">
+            <span>Run the live analysis</span>
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </button>
+          <a class="btn btn-ghost" href="#evidence">Inspect the corpus</a>
+        </div>
+        <div class="hero-stats">
+          <div><strong>04</strong><span>Jurisdictions</span></div>
+          <div><strong>15</strong><span>Verified provisions</span></div>
+          <div><strong>03</strong><span>Change scenarios</span></div>
+          <div><strong>00</strong><span>Unsourced citations</span></div>
+        </div>
+      </div>
+      <div class="hero-orbit" aria-hidden="true">
+        <div class="orbit-ring r1"></div>
+        <div class="orbit-ring r2"></div>
+        <div class="orbit-core">
+          <span class="orbit-label">CONFLICT</span>
+          <span class="orbit-value">IN · EU · SG · US</span>
+        </div>
+        <span class="orbit-node n1">§16</span>
+        <span class="orbit-node n2">Art. 48</span>
+        <span class="orbit-node n3">§2713</span>
+        <span class="orbit-node n4">s.26</span>
+      </div>
+    </section>
+
+    <!-- CONSOLE -->
+    <section class="section console" id="console">
+      <div class="section-head">
+        <div class="eyebrow"><span class="rule"></span> The Console</div>
+        <h2>Describe the feature.<br /><em>See the collision.</em></h2>
+        <p>One paragraph is enough. LexForge maps data origin, storage location and audit access against the curated corpus.</p>
+      </div>
+
+      <div class="console-grid">
+        <form class="panel input-panel" id="analyzeForm">
+          <div class="panel-top">
+            <span class="panel-label">Product feature</span>
+            <span class="panel-count"><span id="charCount">0</span>/4000</span>
+          </div>
+          <textarea id="featureInput" maxlength="4000" spellcheck="false" aria-label="Product feature">Store Indian users' personal data in a US-based cloud server and allow our global audit team to access it.</textarea>
+          <div class="examples">
+            <span class="examples-label">Try a scenario</span>
+            <button type="button" class="example" data-example="Store Indian users' personal data in a US-based cloud server and allow our global audit team to access it.">India → US cloud</button>
+            <button type="button" class="example" data-example="Process payment transaction data for Indian customers in our Singapore data centre and share fraud analytics with a US vendor.">Payments → Singapore</button>
+            <button type="button" class="example" data-example="Host EU customer records on AWS in Virginia and let our US security team run quarterly audits.">EU → US audit</button>
+          </div>
+          <div class="jurisdiction-row">
+            <span class="examples-label">Jurisdictions</span>
+            <div class="chips" id="jurisdictionChips"></div>
+          </div>
+          <div class="submit-row">
+            <button class="btn btn-gold btn-wide" type="submit" id="analyzeBtn">
+              <span class="btn-label">Analyse conflicts</span>
+              <span class="btn-spinner" aria-hidden="true"></span>
+            </button>
+            <span class="submit-note">Corpus v<span id="corpusVersion">2026.12</span> · retrieved 04 Dec 2026</span>
+          </div>
+        </form>
+
+        <aside class="panel trace-panel">
+          <div class="panel-top">
+            <span class="panel-label">Analysis pipeline</span>
+            <span class="engine-badge" id="engineBadge">Ready</span>
+          </div>
+          <ol class="pipeline" id="pipeline">
+            <li data-step="0"><span class="step-dot"></span><div><strong>Parse feature</strong><small>Extract origin, storage, access, data class</small></div></li>
+            <li data-step="1"><span class="step-dot"></span><div><strong>Retrieve provisions</strong><small>Match the curated statutory corpus</small></div></li>
+            <li data-step="2"><span class="step-dot"></span><div><strong>Detect conflicts</strong><small>Compare obligations across jurisdictions</small></div></li>
+            <li data-step="3"><span class="step-dot"></span><div><strong>Propose controls</strong><small>Technical remediation + residual risk</small></div></li>
+          </ol>
+          <div class="trace-foot">
+            <div class="trace-metric"><span>Verified citations</span><strong id="traceVerified">—</strong></div>
+            <div class="trace-metric"><span>Latency</span><strong id="traceLatency">—</strong></div>
+            <div class="trace-metric"><span>Engine</span><strong id="traceEngine">—</strong></div>
+          </div>
+          <button class="key-link" id="geminiKeyBtn" type="button">Connect Gemini <span>→</span></button>
+        </aside>
+      </div>
+    </section>
+
+    <!-- RESULTS -->
+    <section class="section results" id="results" hidden>
+      <div class="section-head compact">
+        <div class="eyebrow"><span class="rule"></span> Conflict report</div>
+        <h2 id="reportTitle">Analysis complete</h2>
+        <p id="summaryText" class="summary-text"></p>
+      </div>
+
+      <div class="summary-grid" id="summaryCards"></div>
+
+      <div class="panel matrix-panel">
+        <div class="panel-top">
+          <span class="panel-label">Conflict matrix</span>
+          <span class="matrix-legend">
+            <i class="lg high"></i>High <i class="lg medium"></i>Medium <i class="lg low"></i>Low <i class="lg none"></i>Not triggered
+          </span>
+        </div>
+        <div class="table-wrap">
+          <table class="matrix">
+            <thead><tr id="matrixHead"></tr></thead>
+            <tbody id="matrixBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="results-grid">
+        <div class="panel">
+          <div class="panel-top"><span class="panel-label">Detected conflicts</span><span class="panel-count" id="conflictCount"></span></div>
+          <div class="conflict-list" id="conflictList"></div>
+        </div>
+        <div class="panel">
+          <div class="panel-top"><span class="panel-label">Suggested architecture</span><span class="panel-count" id="solutionCount"></span></div>
+          <div class="solution-list" id="solutionList"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHANGE WATCH -->
+    <section class="section watch" id="watch">
+      <div class="section-head">
+        <div class="eyebrow"><span class="rule"></span> Regulation change simulator</div>
+        <h2>The law moved.<br /><em>Did your control survive?</em></h2>
+        <p>Inject a realistic amendment and re-evaluate the existing recommendation against it. This is the part ordinary legal chatbots skip.</p>
+      </div>
+
+      <div class="watch-grid">
+        <div class="panel watch-panel">
+          <div class="panel-top"><span class="panel-label">Pending instrument</span><span class="engine-badge" id="amendmentStatus">Simulation</span></div>
+          <label class="field-label" for="amendmentSelect">Choose an amendment</label>
+          <select id="amendmentSelect" class="select"></select>
+          <div class="amendment-card" id="amendmentMeta"></div>
+          <button class="btn btn-outline btn-wide" id="simulateBtn" type="button">
+            <span>Simulate amendment &amp; re-evaluate</span>
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M20 11a8 8 0 1 0-2.3 5.7M20 5v6h-6"/></svg>
+          </button>
+          <p class="fineprint">Amendments are illustrative, drafted for the prototype, and clearly labelled as such. The source corpus remains unmodified.</p>
+        </div>
+        <div class="panel diff-panel" id="diffPanel">
+          <div class="empty-state">
+            <span class="empty-mark">△</span>
+            <h3>No simulation run yet</h3>
+            <p>Select an instrument and re-run the analysis to see which findings appear, resolve, or persist — and which recommendation is now insufficient.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- EVIDENCE -->
+    <section class="section evidence" id="evidence">
+      <div class="section-head">
+        <div class="eyebrow"><span class="rule"></span> Evidence library</div>
+        <h2>The source of truth.<br /><em>Nothing generated.</em></h2>
+        <p>Fifteen statutory extracts across four jurisdictions. Quotes are retrieved from the corpus and rendered with their official source. The model never writes a citation.</p>
+      </div>
+      <div class="evidence-toolbar">
+        <div class="chips" id="evidenceFilters"></div>
+        <span class="toolbar-note" id="evidenceCount"></span>
+      </div>
+      <div class="evidence-grid" id="evidenceGrid"></div>
+    </section>
+
+    <!-- ARCHITECTURE -->
+    <section class="section architecture">
+      <div class="section-head">
+        <div class="eyebrow"><span class="rule"></span> Why it is different</div>
+        <h2>Not a chatbot.<br /><em>An evidence engine.</em></h2>
+      </div>
+      <div class="principle-grid">
+        <article><span>01</span><h3>Retrieval before generation</h3><p>Gemini receives a closed catalogue of provision IDs. It may reason over them; it may not add to them. Any unknown citation is discarded before it reaches the screen.</p></article>
+        <article><span>02</span><h3>Deterministic conflict logic</h3><p>The conflict test is reproducible: origin, storage, access and data class are extracted, then matched to obligation pairs. The model adds narrative, not verdicts.</p></article>
+        <article><span>03</span><h3>Controls that can be re-tested</h3><p>Every recommendation is linked to the findings it closes. An amendment re-runs the matrix and flags the exact controls that are now insufficient.</p></article>
+        <article><span>04</span><h3>Citations you can open</h3><p>Each extract carries its instrument, section, retrieval date and official source link. The evidence drawer shows the full verbatim text, not a paraphrase.</p></article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-brand">
+      <span class="monogram small">LF</span>
+      <div><strong>LEXFORGE</strong><span>Regulatory Conflict Intelligence</span></div>
+    </div>
+    <p>Prototype for legal engineering. Not legal advice. Statutory extracts remain the property of their issuing authorities.</p>
+    <div class="footer-meta"><span id="footerEngine">Engine: —</span><span>Corpus v2026.12</span><span>© 2026 LexForge</span></div>
+  </footer>
+
+  <aside class="drawer" id="evidenceDrawer" aria-hidden="true">
+    <div class="drawer-backdrop" data-close-drawer></div>
+    <div class="drawer-body" role="dialog" aria-modal="true" aria-label="Provision evidence">
+      <button class="drawer-close" data-close-drawer aria-label="Close">×</button>
+      <div id="drawerContent"></div>
+    </div>
+  </aside>
+
+  <div class="toast" id="toast" role="status"></div>
+
+  <script src="/app.js"></script>
+</body>
+</html>

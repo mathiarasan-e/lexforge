@@ -1,0 +1,66 @@
+{
+  "amendments": [
+    {
+      "id": "AMD-IN-TRANSFER",
+      "jurisdiction": "IN",
+      "name": "DPDP (Cross-Border Transfer Restrictions) Notification, 2026",
+      "authority": "Ministry of Electronics and Information Technology, India",
+      "effective": "2026-12-01",
+      "kind": "Notification under s.16(1)",
+      "summary": "India activates its transfer-restriction power: transfers of specified personal data to the United States are prohibited unless the importer demonstrates adequacy or the data is localised in India.",
+      "instrument": "Digital Personal Data Protection Act, 2023 — s.16(1)",
+      "provision_id": "IN-DPDP-16",
+      "severity_delta": "up",
+      "affected_actions": [
+        "Standard Contractual Clauses alone are no longer a sufficient transfer basis into the United States.",
+        "Regional data residency becomes the primary control; SCCs become secondary evidence of protection."
+      ],
+      "changes": [
+        { "type": "activated", "provision_id": "IN-DPDP-16", "note": "The s.16(1) restriction is now active for US transfers." },
+        { "type": "new_conflict", "finding_key": "IN-ACTIVE-RESTRICTION", "severity": "high", "note": "US storage now conflicts with an active Indian transfer restriction, not just a dormant power." },
+        { "type": "revalidate", "solution_id": "S-SCC", "status": "insufficient", "note": "Contractual safeguards cannot cure a statutory destination restriction." }
+      ]
+    },
+    {
+      "id": "AMD-EU-DPF",
+      "jurisdiction": "EU",
+      "name": "EU adequacy decision for the United States (Data Privacy Framework) reaffirmed",
+      "authority": "European Commission",
+      "effective": "2026-11-15",
+      "kind": "Adequacy decision",
+      "summary": "The Commission reaffirms that US organisations certified under the Data Privacy Framework provide an adequate level of protection, removing the Art. 45 gap for certified importers.",
+      "instrument": "GDPR — Article 45",
+      "provision_id": "EU-GDPR-45",
+      "severity_delta": "down",
+      "affected_actions": [
+        "Confirm the US importer appears on the active Data Privacy Framework list before relying on adequacy.",
+        "The US CLOUD Act exposure under Art. 48 survives the adequacy decision and still needs a technical control."
+      ],
+      "changes": [
+        { "type": "resolved", "finding_key": "EU-ADEQUACY-GAP", "note": "Certified US importers can now rely on an adequacy decision." },
+        { "type": "persists", "finding_key": "EU-CLOUD-CONFLICT", "note": "Adequacy does not neutralise compelled government access under the CLOUD Act." },
+        { "type": "revalidate", "solution_id": "S-SCC", "status": "optional", "note": "SCCs remain useful for non-certified importers, but are no longer the primary basis for certified ones." }
+      ]
+    },
+    {
+      "id": "AMD-SG-CERT",
+      "jurisdiction": "SG",
+      "name": "PDPA (Cross-Border Transfer Certification) Regulations, 2026",
+      "authority": "Personal Data Protection Commission, Singapore",
+      "effective": "2026-10-01",
+      "kind": "Subsidiary legislation",
+      "summary": "Singapore requires a documented comparability assessment and annual certification before transferring personal data to an overseas recipient.",
+      "instrument": "PDPA 2012 — s.26",
+      "provision_id": "SG-PDPA-26",
+      "severity_delta": "up",
+      "affected_actions": [
+        "Add a signed comparability assessment and annual certification for the US recipient.",
+        "Retain evidence that the recipient is bound to protection comparable to the PDPA."
+      ],
+      "changes": [
+        { "type": "escalated", "finding_key": "SG-COMPARABILITY", "severity": "high", "note": "A documented comparability assessment and annual certification are now mandatory." },
+        { "type": "revalidate", "solution_id": "S-CONTRACT", "status": "needs_evidence", "note": "The existing processor contract must be supplemented with the new certification artefact." }
+      ]
+    }
+  ]
+}
