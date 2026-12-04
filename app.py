@@ -489,7 +489,6 @@ def analyze_core(
             "corpus_version": CORPUS_VERSION,
             "verified_citations": len({pid for f in findings for pid in f["provision_ids"] if pid in BY_ID}),
             "rejected_citations": ai_meta["rejected_citations"],
-            "ai_error": ai_meta.get("error"),
             "latency_ms": int((time.time() - started) * 1000),
         },
     }
