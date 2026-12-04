@@ -167,13 +167,22 @@ https://lexforge-<PROJECT_NUMBER>.<REGION>.run.app
 
 Check it with `GET /api/health`, which should return `{"status":"ok", ...}`.
 
-To enable the Groq layer, pass the key at deploy time instead of baking it into the image:
+The script finds `gcloud` even when it is not on `PATH`, verifies the active account, project and billing status, enables the required APIs, then deploys and polls `/api/health` before printing the URL. If a step is missing it stops with the exact console link to fix it.
+
+To enable the Groq layer, prefer Secret Manager so the key never lands in a command line or the image:
+
+```powershell
+"YOUR_KEY" | gcloud secrets create groq-api-key --data-file=-
+.\deploy.ps1 -GroqSecretName groq-api-key
+```
+
+Or pass it directly for a quick local deploy (the value is visible to the process):
 
 ```powershell
 .\deploy.ps1 -GroqApiKey $env:GROQ_API_KEY
 ```
 
-Or set `GROQ_API_KEY` in the Cloud Run console (or Secret Manager) and redeploy. The container is stateless, reads the `PORT` variable Cloud Run injects, and scales to zero. The rate limiter is in-memory, so limits apply per instance.
+You can also set `GROQ_API_KEY` in the Cloud Run console and redeploy. The container is stateless, reads the `PORT` variable Cloud Run injects, and scales to zero. The rate limiter is in-memory, so limits apply per instance.
 
 ---
 

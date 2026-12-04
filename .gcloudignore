@@ -1,0 +1,15 @@
+.git
+.gitignore
+.gcloudignore
+.venv
+venv
+vendor
+__pycache__
+*.py[cod]
+.catalystrc
+.catalyst
+.vscode
+.env
+.env.*
+*.log
+README.md
