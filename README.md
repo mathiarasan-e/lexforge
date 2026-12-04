@@ -159,6 +159,12 @@ gcloud config set project YOUR_PROJECT_ID
 .\deploy.ps1 -Region us-central1
 ```
 
+If PowerShell blocks local scripts, run it with a per-process policy:
+
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File .\deploy.ps1 -Region us-central1
+```
+
 The script enables the Run and Cloud Build APIs, builds the image from source, deploys the service publicly (`--allow-unauthenticated`), and prints the URL. Cloud Run URLs have the form:
 
 ```
